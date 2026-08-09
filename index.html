@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deebookiess | Freshly Baked Artisanal Bliss</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- STICKY NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo-container" onclick="switchPage('home')">
+                <div class="logo-icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                <span class="brand-logo">Deebookiess</span>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a class="nav-link active" onclick="switchPage('home')">Home</a></li>
+                    <li><a class="nav-link" onclick="switchPage('cookies')">Our Cookies</a></li>
+                    <li><a class="nav-link" onclick="switchPage('contact')">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="cart-icon-btn" onclick="toggleCartDrawer()" aria-label="Open Cart">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       PAGE 1: HOME PAGE
+       ========================================================================== -->
+    <main id="home" class="page active">
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content animate-fade-in-up">
+                    <span class="hero-tag"><i class="fa-solid fa-fire"></i> Fresh Out Of The Oven</span>
+                    <h1 class="hero-title">
+                        CRUNCHY.<br>
+                        GOOEY. <span class="text-highlight">DIVINE.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Taste Our Freshly Baked Bliss! Indulge in artisanal cookies baked with love and the finest ingredients, delivered warm to your doorstep.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary btn-glow" onclick="switchPage('cookies')">
+                            Shop All Cookies <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-outline" onclick="switchPage('contact')">Our Story</button>
+                    </div>
+                </div>
+
+                <div class="hero-visual animate-fade-in">
+                    <div class="glow-aura"></div>
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" alt="Fresh Chocolate Chip Cookie" class="hero-img floating-animation">
+                    
+                    <!-- Floating Badge 1 -->
+                    <div class="floating-badge badge-1">
+                        <i class="fa-solid fa-star"></i>
+                        <div>
+                            <strong>4.9 / 5.0</strong>
+                            <p>Over 2,500+ Reviews</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge 2 -->
+                    <div class="floating-badge badge-2">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <div>
+                            <strong>Warm Delivery</strong>
+                            <p>Straight from oven</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST SELLERS SECTION -->
+        <section class="best-sellers-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Handpicked Favorites</span>
+                    <h2 class="section-title">Our Best Sellers</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="product-grid" id="bestSellersGrid">
+                    <!-- Populated dynamically by script.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+       PAGE 2: OUR COOKIES PAGE
+       ========================================================================== -->
+    <main id="cookies" class="page">
+        <div class="container">
+            <div class="page-banner animate-fade-in">
+                <div class="banner-text">
+                    <h2>FRESHLY BAKED, JUST FOR YOU.</h2>
+                    <p>Browse our complete collection of artisanal Deebookiess cookies.</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search your favorite cookie..." oninput="handleSearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="product-grid" id="allProductsGrid">
+                <!-- Populated dynamically by script.js -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+       PAGE 3: CONTACT PAGE
+       ========================================================================== -->
+    <main id="contact" class="page">
+        <div class="container">
+            <div class="page-banner animate-fade-in">
+                <div class="banner-text">
+                    <h2>CONTACT US</h2>
+                    <p>We'd love to hear from you. Get in touch or drop us an order message!</p>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-card animate-fade-in-up">
+                    <h3>GET IN TOUCH</h3>
+                    <p class="contact-subtext">Have a question, feedback, or custom catering inquiry? We're here for you.</p>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="info-text">
+                            <h4>Phone Number</h4>
+                            <p>+20 123 456 7890</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email Address</h4>
+                            <p>hello@deebookiess.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-text">
+                            <h4>Bakery Address</h4>
+                            <p>123 Cookie Street, Nasr City, Cairo, Egypt</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>Working Hours</h4>
+                            <p>Sun – Thu: 10:00 AM – 8:00 PM<br>Fri – Sat: 12:00 PM – 9:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-card animate-fade-in-up">
+                    <h3>SEND US A MESSAGE</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Your Name</label>
+                                <input type="text" id="userName" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email Address</label>
+                                <input type="email" id="userEmail" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageSubject">Subject</label>
+                            <input type="text" id="messageSubject" required placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label for="userMessage">Message</label>
+                            <textarea id="userMessage" required placeholder="Write your inquiry or feedback here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-glow" style="width: 100%;">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- DELIVERY BANNER -->
+            <div class="delivery-banner animate-fade-in">
+                <div class="delivery-text">
+                    <i class="fa-solid fa-box-open delivery-icon"></i>
+                    <div>
+                        <h4>WE DELIVER HAPPINESS</h4>
+                        <p>Fast, warm, and fresh delivery right to your door.</p>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="switchPage('cookies')">Order Fresh Cookies</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+       SHOPPING CART SLIDE-OVER DRAWER
+       ========================================================================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+    
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Your Shopping Bag</h3>
+            <button class="close-cart-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-body" id="cartItemsContainer">
+            <!-- Rendered by script.js -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="cartTotalDisplay">$0.00</span>
+            </div>
+            <button class="btn-whatsapp-checkout btn-glow" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Order Direct via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo-icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                <span class="brand-logo">Deebookiess</span>
+            </div>
+            <ul class="footer-links">
+                <li><a onclick="switchPage('home')">Home</a></li>
+                <li><a onclick="switchPage('cookies')">Our Cookies</a></li>
+                <li><a onclick="switchPage('contact')">Contact</a></li>
+            </ul>
+            <p class="copyright">© Copyright Deebookiess. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
